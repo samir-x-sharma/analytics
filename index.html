@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SDM Analytics LLC | Quantitative Fixed-Income Research &amp; Systematic Futures</title>
+  <meta name="description" content="SDM Analytics LLC is an owner-funded quantitative fixed-income research, econometric software analytics, and systematic U.S. Treasury futures execution firm led by Samir Sharma, CEO." />
+  <style>
+    :root {
+      --navy: #0b1f3a;
+      --navy-light: #132f54;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --amber: #d97706;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--teal-dark); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      background-color: var(--navy);
+      color: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 3px solid var(--teal);
+    }
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: 0.02em;
+    }
+    .brand span.sub {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: #94a3b8;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    nav a { color: #e2e8f0; }
+    nav a:hover { color: #5eead4; text-decoration: none; }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #ffffff;
+      padding: 4rem 1.5rem;
+    }
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(13, 148, 136, 0.2);
+      border: 1px solid #5eead4;
+      color: #5eead4;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-size: 2.35rem;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      font-weight: 800;
+    }
+    .hero p {
+      color: #cbd5e1;
+      font-size: 1.05rem;
+      margin-bottom: 1.75rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.35rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: background 0.2s ease;
+    }
+    .btn-primary {
+      background-color: var(--teal);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background-color: var(--teal-dark);
+      text-decoration: none;
+    }
+    .btn-outline {
+      border: 1px solid #94a3b8;
+      color: #ffffff;
+    }
+    .btn-outline:hover {
+      border-color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+      text-decoration: none;
+    }
+    .telemetry-card {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(94, 234, 212, 0.3);
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+    .telemetry-card h3 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #5eead4;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      padding-bottom: 0.5rem;
+    }
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .metric-box {
+      background: rgba(255, 255, 255, 0.04);
+      padding: 0.85rem;
+      border-radius: 6px;
+    }
+    .metric-val {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .metric-lbl {
+      font-size: 0.76rem;
+      color: #94a3b8;
+    }
+
+    section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem;
+    }
+    .section-header {
+      margin-bottom: 2rem;
+    }
+    .section-tag {
+      color: var(--teal-dark);
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+    .section-header h2 {
+      font-size: 1.8rem;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+    .section-header p {
+      color: var(--muted);
+      max-width: 780px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.6rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+    .card h3 {
+      color: var(--navy);
+      font-size: 1.15rem;
+      margin-bottom: 0.65rem;
+    }
+    .card p {
+      color: #475569;
+      font-size: 0.94rem;
+      margin-bottom: 0.85rem;
+    }
+    .pill {
+      display: inline-block;
+      background: #f1f5f9;
+      color: var(--navy);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      margin-right: 0.35rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .edge-banner {
+      background: linear-gradient(135deg, #f0fdfa 0%, #eff6ff 100%);
+      border-left: 5px solid var(--teal);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.85rem;
+      margin-bottom: 2rem;
+    }
+    .edge-banner h3 {
+      color: var(--navy);
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .edge-banner p {
+      color: #334155;
+      font-size: 0.97rem;
+      margin-bottom: 0.85rem;
+    }
+    .edge-banner p:last-child { margin-bottom: 0; }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th {
+      background-color: var(--navy);
+      color: #ffffff;
+      text-align: left;
+      padding: 0.85rem 1rem;
+      font-weight: 600;
+    }
+    td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr.highlight-row {
+      background-color: #f0fdfa;
+      font-weight: 600;
+    }
+    .callout {
+      background: #fffbeb;
+      border-left: 4px solid var(--amber);
+      padding: 1rem 1.25rem;
+      border-radius: 6px;
+      margin-top: 1.25rem;
+      font-size: 0.92rem;
+      color: #78350f;
+    }
+
+    .pub-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .pub-id {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--teal-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+    }
+    .pub-link {
+      display: inline-block;
+      margin-top: 0.75rem;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--navy);
+      border: 1px solid var(--navy);
+      padding: 0.45rem 0.9rem;
+      border-radius: 5px;
+    }
+    .pub-link:hover {
+      background: var(--navy);
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .founder-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: 8px;
+      padding: 2rem;
+      margin-bottom: 1.75rem;
+    }
+    .founder-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+    }
+    .founder-header h3 {
+      font-size: 1.35rem;
+      color: var(--navy);
+    }
+    .founder-title {
+      color: var(--teal-dark);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 2rem;
+    }
+    form label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.35rem;
+    }
+    form input, form select, form textarea {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      margin-bottom: 1rem;
+    }
+
+    footer {
+      background-color: var(--navy);
+      color: #cbd5e1;
+      padding: 3rem 1.5rem 2rem;
+      font-size: 0.85rem;
+    }
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+      margin-bottom: 1.5rem;
+    }
+    .regulatory-box {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 6px;
+      padding: 1.15rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: #94a3b8;
+    }
+    .regulatory-box strong { color: #e2e8f0; }
+
+    @media (max-width: 900px) {
+      .hero-inner, .grid-3, .grid-2, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 { font-size: 1.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <a href="#" class="brand" style="text-decoration:none;">
+      <svg width="38" height="38" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="40" height="40" rx="8" fill="#0d9488"/>
+        <path d="M8 28C13 28 15 14 21 14C26 14 28 21 33 11" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="21" cy="14" r="3" fill="#0b1f3a" stroke="#ffffff" stroke-width="1.5"/>
+        <circle cx="33" cy="11" r="3" fill="#0b1f3a" stroke="#ffffff" stroke-width="1.5"/>
+      </svg>
+      <div>
+        SDM ANALYTICS LLC
+        <span class="sub">Quantitative Rates &amp; Systematic Futures</span>
+      </div>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#structural-edge">Structural Edge</a></li>
+        <li><a href="#analytics">Analytics</a></li>
+        <li><a href="#strategies">Strategies</a></li>
+        <li><a href="#sensitivity">Live-Friction Test</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#our-team">About Our Team</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="hero-badge">New York Quantitative Fixed-Income Research Lab</span>
+      <h1>Institutional Rates Microstructure &amp; Deterministic Futures Execution</h1>
+      <p>
+        SDM Analytics LLC bridges institutional fixed-income econometrics and nimble systematic execution.
+        We engineer open-architecture R and Python curve analytics alongside automated morning U.S. Treasury futures models governed by strict Monte Carlo tail-risk controls.
+      </p>
+      <div class="hero-actions">
+        <a href="#structural-edge" class="btn btn-primary">Explore Our Structural Edge</a>
+        <a href="#publications" class="btn btn-outline">Read Research Monographs</a>
+        <a href="#our-team" class="btn btn-outline">About Our Team</a>
+      </div>
+    </div>
+    <div class="telemetry-card">
+      <h3>ZN / ZF Morning Regime Telemetry (25,000-Trial Benchmark)</h3>
+      <div class="telemetry-grid">
+        <div class="metric-box">
+          <div class="metric-val">1.84 / 1.26</div>
+          <div class="metric-lbl">Sharpe (Backtest / Live Haircut)</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">2.69 / 1.80</div>
+          <div class="metric-lbl">Sortino (Backtest / Live Haircut)</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">08:20–10:45</div>
+          <div class="metric-lbl">Active EST Execution Window</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">6.0% DD</div>
+          <div class="metric-lbl">Automated Half-Size Throttle</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="structural-edge">
+  <div class="section-header">
+    <span class="section-tag">Competitive Positioning &amp; Differentiation</span>
+    <h2>Institutional Quantitative Rigor Without Institutional Capacity Drag</h2>
+    <p>How SDM Analytics LLC occupies the structural sweet spot between monolithic enterprise software vendors and capacity-constrained Tier-1 trading desks.</p>
+  </div>
+
+  <div class="edge-banner">
+    <h3>Why SDM Analytics LLC Holds a Structural Advantage</h3>
+    <p>
+      Traditional fixed-income analytics vendors (such as Bloomberg, Yield Book, and Numerix) build monolithic, high-cost enterprise suites designed for multi-billion-dollar balance sheets, while Tier-1 quantitative trading firms compete in ultra-low-latency arms races that require massive capital deployment to justify infrastructure overhead.
+    </p>
+    <p>
+      <strong>SDM Analytics LLC</strong> bridges the gap between institutional rates research and nimble systematic execution. Operating as a <strong>100% owner-funded quantitative research and execution lab</strong>, we combine lightweight, open-architecture Python and R econometric tooling (<code>stirbond</code>, CTD basis analytics, and GJR-GARCH regime models) with deterministic intraday U.S. Treasury futures strategies (<code>ZN</code>, <code>ZF</code>, <code>2YY/10YY</code>). Free from external investor redemption pressure or large-size market-impact slippage, SDM Analytics harvests high-precision morning microstructure windows (<code>08:20–10:45 EST</code>) governed by strict Monte Carlo tail-risk controls and automated circuit breakers.
+    </p>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Market Dimension</th>
+          <th>Legacy Enterprise Vendors<br><span style="font-weight:400;font-size:0.8rem;color:#cbd5e1;">(Bloomberg, Yield Book, Numerix)</span></th>
+          <th>Tier-1 Prop Desks &amp; Pod Shops<br><span style="font-weight:400;font-size:0.8rem;color:#cbd5e1;">(Citadel, DRW, Jump Trading)</span></th>
+          <th>SDM Analytics LLC</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Focus</strong></td>
+          <td>Broad, multi-asset enterprise pricing &amp; risk terminals.</td>
+          <td>Sub-millisecond market making &amp; large-scale statistical arbitrage.</td>
+          <td><strong>Targeted U.S. Treasury futures microstructure &amp; morning regime automation.</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Capacity &amp; Agility</strong></td>
+          <td>High seat costs ($20k+/yr) and rigid legacy enterprise workflows.</td>
+          <td>Must deploy $100M+ per pod; cannot target small-lot intraday windows.</td>
+          <td><strong>Nimble, owner-funded scale</strong> capturing high-Sharpe morning windows with zero market impact.</td>
+        </tr>
+        <tr>
+          <td><strong>Architecture</strong></td>
+          <td>Closed-source proprietary black boxes.</td>
+          <td>Custom FPGA / C++ colocation stacks.</td>
+          <td><strong>Transparent, auditable Python &amp; R pipelines</strong> with CME-native OCO risk controls.</td>
+        </tr>
+        <tr>
+          <td><strong>Capital Alignment</strong></td>
+          <td>Software subscription licensing.</td>
+          <td>External LP / investor capital with strict quarterly mandates.</td>
+          <td><strong>100% owner-funded proprietary capital</strong> with zero external redemption pressure.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="analytics" style="padding-top:0;">
+  <div class="section-header">
+    <span class="section-tag">Core Quantitative Infrastructure</span>
+    <h2>Fixed-Income Analytics &amp; Econometric Tooling</h2>
+    <p>Open-architecture C++20, Python, and R modeling frameworks built for reproducible term-structure analysis and institutional risk telemetry.</p>
+  </div>
+  <div class="grid-3">
+    <div class="card">
+      <h3>STIR &amp; Treasury Basis Engine (<code>stirbond</code>)</h3>
+      <p>Implements Cheapest-to-Deliver (CTD) basket ranking, ICMA ACT/ACT accrued interest, conversion-factor DV01 neutrality, and implied-spread arbitrage across SOFR and Treasury futures.</p>
+      <span class="pill">C++20 / Python</span>
+      <span class="pill">CTD DV01 Hedging</span>
+      <span class="pill">TUT / NOB</span>
+    </div>
+    <div class="card">
+      <h3>Dual-Language Econometrics</h3>
+      <p>Parallel R (<code>data.table</code>) and Python (<code>pandas</code>/<code>NumPy</code>) research pipelines featuring rolling OLS/Kalman hedge ratios, GJR-GARCH volatility regimes, and leak-free walk-forward testing.</p>
+      <span class="pill">R data.table</span>
+      <span class="pill">Python / Polars</span>
+      <span class="pill">Zero Look-Ahead</span>
+    </div>
+    <div class="card">
+      <h3>Monte Carlo &amp; Drawdown Telemetry</h3>
+      <p>10,000- to 25,000-trial trade-sequence resampling evaluating intra-month drawdown distributions, live-slippage haircuts, fractional Kelly sizing, and automated 6% equity throttles.</p>
+      <span class="pill">25k-Trial Stress Tests</span>
+      <span class="pill">Fractional Kelly</span>
+      <span class="pill">Sortino Governance</span>
+    </div>
+  </div>
+</section>
+
+<section id="strategies" style="padding-top:0;">
+  <div class="section-header">
+    <span class="section-tag">Systematic Morning Execution</span>
+    <h2>Deterministic U.S. Treasury Futures Strategies</h2>
+    <p>100% rule-based morning models executing on CME/CBOT Globex between 08:20 AM and 10:45 AM EST with exchange-held OCO brackets.</p>
+  </div>
+  <div class="grid-3">
+    <div class="card">
+      <h3>08:20 EST Overnight Range Regime (<code>ZN</code> / <code>ZF</code>)</h3>
+      <p>Evaluates 03:00–08:15 EST London/Tokyo session range against lagged 20-day Morning ATR—routing compressed regimes to OCO breakouts and overextended regimes to midpoint fades.</p>
+      <span class="pill">2 ZN / 4 ZF</span>
+      <span class="pill">+7 / -7 Tick OCO</span>
+      <span class="pill">10:45 EST Flat</span>
+    </div>
+    <div class="card">
+      <h3>Post-08:30 EST Macro VWAP Fade</h3>
+      <p>Enforces a 15-minute blackout across Tier-1 releases (CPI, NFP, PPI, Retail Sales), anchoring volume-weighted equilibrium at 08:30 EST and fading &ge;1.75 SD overreactions back to VWAP.</p>
+      <span class="pill">Anchored VWAP</span>
+      <span class="pill">15-Min Blackout</span>
+      <span class="pill">ATR Stop</span>
+    </div>
+    <div class="card">
+      <h3>1:1 Micro Yield Curve Spreads (<code>2YY</code>/<code>10YY</code>)</h3>
+      <p>Captures morning curve slope mean reversion using cash-settled Micro Yield futures ($1.00/tick), neutralizing parallel rate shocks during elevated macro uncertainty.</p>
+      <span class="pill">DV01-Matched</span>
+      <span class="pill">Low Tail Risk</span>
+      <span class="pill">Auto-Regime</span>
+    </div>
+  </div>
+</section>
+
+<section id="sensitivity" style="padding-top:0;">
+  <div class="section-header">
+    <span class="section-tag">Live-Execution Realism &amp; Risk Governance</span>
+    <h2>25,000-Trial Live-Friction Sensitivity Analysis</h2>
+    <p>Stress-testing the Outright <code>ZN</code> (2 lots) / <code>ZF</code> (4 lots) Morning Regime Model on a $20,000 account under realistic order-book slippage and missed-fill haircuts.</p>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Friction Scenario</th>
+          <th>Annualized Sharpe</th>
+          <th>Annualized Sortino</th>
+          <th>Mean Monthly Net P&amp;L</th>
+          <th>Green Month Prob.</th>
+          <th>95th Pct. 60-Day Max DD (Unthrottled)</th>
+          <th>95th Pct. 60-Day Max DD (With 6% Throttle)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Backtest Baseline (0% Haircut)</strong></td>
+          <td>1.82</td>
+          <td>2.66</td>
+          <td>+$473 / mo</td>
+          <td>71.4%</td>
+          <td>$2,314 (11.6%)</td>
+          <td><strong>$1,908 (9.5%)</strong></td>
+        </tr>
+        <tr>
+          <td><strong>2. Mild Live Friction (-20% Haircut)</strong><br><span style="font-size:0.8rem;color:#64748b;">~0.08 tick extra slippage, -0.7% hit rate</span></td>
+          <td>1.45</td>
+          <td>2.08</td>
+          <td>+$367 / mo</td>
+          <td>66.3%</td>
+          <td>$2,430 (12.2%)</td>
+          <td><strong>$1,967 (9.8%)</strong></td>
+        </tr>
+        <tr class="highlight-row">
+          <td><strong>3. Realistic Live Friction (-31% Haircut)</strong><br><span style="font-size:0.8rem;color:#0f766e;">~0.12 tick extra slippage, -1.0% hit rate</span></td>
+          <td>1.26</td>
+          <td>1.80</td>
+          <td>+$320 / mo</td>
+          <td>64.6%</td>
+          <td>$2,524 (12.6%)</td>
+          <td><strong>$2,005 (10.0%)</strong></td>
+        </tr>
+        <tr>
+          <td><strong>4. Conservative Live Friction (-41% Haircut)</strong><br><span style="font-size:0.8rem;color:#64748b;">~0.17 tick extra slippage, -1.3% hit rate</span></td>
+          <td>1.07</td>
+          <td>1.51</td>
+          <td>+$262 / mo</td>
+          <td>62.8%</td>
+          <td>$2,644 (13.2%)</td>
+          <td><strong>$2,052 (10.3%)</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">
+    <strong>Risk Governance Takeaway:</strong> Even under a conservative <strong>-41% live Sharpe haircut</strong>, the morning <code>ZN</code>/<code>ZF</code> architecture maintains positive monthly expectancy (+$262/month) with 62.8% winning months, while the automated <strong>6.0% drawdown circuit breaker</strong> absorbs roughly 75% of incremental live-slippage tail drawdown.
+  </div>
+</section>
+
+<section id="publications" style="padding-top:0;">
+  <div class="section-header">
+    <span class="section-tag">Quantitative Research Library</span>
+    <h2>Publications &amp; Research Monographs</h2>
+    <p>Downloadable PDF monographs and operational validation protocols authored by SDM Analytics LLC.</p>
+  </div>
+  <div class="grid-3">
+    <div class="card pub-card">
+      <div>
+        <div class="pub-id">SDM-QR-2026-05 &bull; Monograph</div>
+        <h3>Cross-Asset Futures Microstructure &amp; Risk-Adjusted Benchmarks</h3>
+        <p>Compares price discovery, VWAP execution gravity, and Sharpe/Sortino ratios across U.S. Treasury futures (<code>ZN</code>, <code>ZF</code>), E-mini S&amp;P 500 (<code>/ES</code>), and Euro FX (<code>/6E</code>) with 11 peer-reviewed references.</p>
+      </div>
+      <div>
+        <a href="SDM_Analytics_Cross_Asset_Futures_Microstructure_Monograph.pdf" class="pub-link" download>Download PDF</a>
+      </div>
+    </div>
+    <div class="card pub-card">
+      <div>
+        <div class="pub-id">SDM-QR-2026-04 &bull; Monograph</div>
+        <h3>U.S. Treasury Futures Intraday Microstructure &amp; Monthly Net Profit</h3>
+        <p>Analyzes contractual dealer VWAP mandates, post-08:30 EST liquidity vacuums, and 10,000-trial 21-day monthly net profit Monte Carlo distributions including losing trades.</p>
+      </div>
+      <div>
+        <a href="SDM_Analytics_Treasury_Futures_Microstructure_Monograph.pdf" class="pub-link" download>Download PDF</a>
+      </div>
+    </div>
+    <div class="card pub-card">
+      <div>
+        <div class="pub-id">SDM-QR-2026-03 &bull; Compendium</div>
+        <h3>Quantitative Bond Futures &amp; Dynamic DV01 Hedging Compendium</h3>
+        <p>Covers CTD theoretical DV01 vs. rolling OLS hedge ratios for <code>TUT</code> and <code>NOB</code> spreads, ATR-normalized morning rules, and 60-day Monte Carlo drawdown comparisons.</p>
+      </div>
+      <div>
+        <a href="Quantitative_Bond_Futures_and_Career_Compendium.pdf" class="pub-link" download>Download PDF</a>
+      </div>
+    </div>
+    <div class="card pub-card">
+      <div>
+        <div class="pub-id">SDM-QR-2026-02 &bull; Research Note</div>
+        <h3>Intraday Morning Yield Curve Strategies &amp; /ES Comparison</h3>
+        <p>Details 08:20 EST overnight curve reversion and post-08:30 EST VWAP fades on <code>2YY</code>/<code>10YY</code> spreads contrasted against 5-minute <code>/ES</code> scalping and swing execution.</p>
+      </div>
+      <div>
+        <a href="Morning_Curve_Spreads_and_ES_Comparison.pdf" class="pub-link" download>Download PDF</a>
+      </div>
+    </div>
+    <div class="card pub-card">
+      <div>
+        <div class="pub-id">SDM-OP-2026-01 &bull; Operational Protocol</div>
+        <h3>ZN / ZF 10-Day Paper-Trading Validation Checklist</h3>
+        <p>Phased pre-live verification protocol covering scheduled 08:10 EST launches, exchange OCO brackets, Trade WebSocket sibling cancellations, and 10:45 EST flattens.</p>
+      </div>
+      <div>
+        <a href="ZN_ZF_10_Day_Paper_Trading_Validation_Checklist.pdf" class="pub-link" download>Download PDF</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="our-team" style="padding-top:0;">
+  <div class="section-header">
+    <span class="section-tag">Leadership &amp; Governance</span>
+    <h2>About Our Team</h2>
+    <p>Combining three decades of enterprise distributed systems architecture with graduate statistical modeling and disciplined rates execution.</p>
+  </div>
+
+  <div class="founder-box">
+    <div class="founder-header">
+      <div>
+        <h3>Samir Sharma</h3>
+        <div class="founder-title">Founder &amp; Chief Executive Officer &bull; SDM Analytics LLC</div>
+      </div>
+      <div>
+        <a href="https://www.linkedin.com/in/samir-sharma-nyc" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="color:var(--navy);border-color:var(--navy);padding:0.45rem 0.95rem;">LinkedIn Profile</a>
+      </div>
+    </div>
+    <p style="margin-bottom:0.9rem;color:#334155;">
+      Samir Sharma is the Founder and CEO of <strong>SDM Analytics LLC</strong>, a New York-based quantitative fixed-income research and systematic proprietary trading firm specializing in U.S. Treasury futures microstructure, STIR/CTD yield curve analytics, and automated intraday execution.
+    </p>
+    <p style="margin-bottom:1rem;color:#334155;">
+      With over 30 years of enterprise distributed systems architecture, real-time streaming infrastructure, and engineering leadership—paired with an <strong>M.S. in Computer Science</strong> and graduate specialization in <strong>Machine Learning, Statistical Inference, and Stochastic Processes</strong>—he brings institutional-grade systems engineering to quantitative rates research. At SDM Analytics, he leads the design of dual-language (<code>R</code> and <code>Python</code>) econometric research pipelines, live-friction Monte Carlo risk frameworks, and deterministic CME Globex execution infrastructure.
+    </p>
+    <div>
+      <span class="pill">M.S. Computer Science (ML &amp; Statistics)</span>
+      <span class="pill">Graduate Stochastic Processes</span>
+      <span class="pill">30+ Yrs Distributed Systems Architecture</span>
+      <span class="pill">Python / R / C++20 / kdb+</span>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="card">
+      <div class="pub-id">Advisory Pillar I</div>
+      <h3>Fixed-Income &amp; Curve Strategy Advisor</h3>
+      <p>Focuses on U.S. Treasury primary dealer auction dynamics, Cheapest-to-Deliver (CTD) basket transitions, SOFR/STIR implied spread arbitrage, and multi-leg DV01 curve risk management.</p>
+      <span class="pill">Rates Microstructure</span>
+      <span class="pill">Primary Dealer Flows</span>
+    </div>
+    <div class="card">
+      <div class="pub-id">Advisory Pillar II</div>
+      <h3>Statistical &amp; Risk Governance Advisor</h3>
+      <p>Oversees out-of-sample walk-forward protocols, GJR-GARCH volatility regime specifications, 25,000-trial Monte Carlo tail-drawdown stress tests, and fractional Kelly capital preservation.</p>
+      <span class="pill">Econometrics</span>
+      <span class="pill">Tail-Risk Validation</span>
+    </div>
+    <div class="card">
+      <div class="pub-id">Advisory Pillar III</div>
+      <h3>Low-Latency Brokerage &amp; DevOps Architecture</h3>
+      <p>Guides Interactive Brokers and Tradovate WebSocket/REST adapters, exchange-native CME Globex OCO bracket safeguards, holiday/macro calendar routing, and real-time health telemetry.</p>
+      <span class="pill">Execution Engineering</span>
+      <span class="pill">CME Globex APIs</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:0;">
+  <div class="section-header">
+    <span class="section-tag">Connect</span>
+    <h2>Contact &amp; Research Inquiries</h2>
+    <p>Reach out regarding quantitative fixed-income research, econometric tooling, or institutional systems architecture.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="card">
+      <h3>Direct Channels</h3>
+      <p><strong>Location:</strong> New York Metropolitan Area (EST / America/New_York)</p>
+      <p><strong>Email:</strong> <a href="mailto:samir.x.sharma@gmail.com">samir.x.sharma@gmail.com</a></p>
+      <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/samir-sharma-nyc" target="_blank" rel="noopener noreferrer">linkedin.com/in/samir-sharma-nyc</a></p>
+      <p style="margin-top:1rem;font-size:0.86rem;color:#64748b;">
+        <em>Note: SDM Analytics LLC operates exclusively with owner-funded proprietary capital and does not accept external investor funds or managed accounts.</em>
+      </p>
+    </div>
+    <div class="card">
+      <h3>Send an Inquiry</h3>
+      <form action="mailto:samir.x.sharma@gmail.com" method="post" enctype="text/plain">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" name="Name" required placeholder="Jane Doe" />
+        <label for="email">Your Email</label>
+        <input type="email" id="email" name="Email" required placeholder="jane@institution.com" />
+        <label for="topic">Inquiry Topic</label>
+        <select id="topic" name="Topic">
+          <option value="Quantitative Fixed-Income Research">Quantitative Fixed-Income Research</option>
+          <option value="Systematic Futures Execution Architecture">Systematic Futures Execution Architecture</option>
+          <option value="STIR / CTD Curve Analytics">STIR / CTD Curve Analytics</option>
+          <option value="Advisory / Leadership Opportunity">Advisory / Leadership Opportunity</option>
+        </select>
+        <label for="message">Message</label>
+        <textarea id="message" name="Message" rows="3" required placeholder="Brief summary of your inquiry..."></textarea>
+        <button type="submit" class="btn btn-primary" style="border:none;cursor:pointer;">Compose Email</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <strong style="color:#ffffff;font-size:1.05rem;">SDM ANALYTICS LLC</strong>
+        <p style="color:#94a3b8;margin-top:0.25rem;">Quantitative Fixed-Income Research &amp; Systematic Proprietary Execution &bull; New York, USA</p>
+      </div>
+      <div>
+        <a href="mailto:samir.x.sharma@gmail.com" style="color:#5eead4;">samir.x.sharma@gmail.com</a>
+      </div>
+    </div>
+
+    <div class="regulatory-box">
+      <p style="margin-bottom:0.5rem;">
+        <strong>Business &amp; Regulatory Classification Notice:</strong> SDM Analytics LLC is a New York limited liability company operating as a quantitative fixed-income research, econometric software analytics, and 100% owner-funded proprietary futures execution firm (NAICS 541511 / 523999). SDM Analytics LLC is not registered with the U.S. Securities and Exchange Commission (SEC), the Commodity Futures Trading Commission (CFTC), or the National Futures Association (NFA) as an Investment Adviser, Commodity Trading Advisor (CTA), or Commodity Pool Operator (CPO), and is excluded from registration pursuant to applicable proprietary and single-member exemptions. The firm does not solicit or manage external client capital, operate a commodity pool, or provide individualized investment advice.
+      </p>
+      <p>
+        <strong>Risk Disclosure:</strong> Futures and derivatives trading involves substantial risk of loss and is not suitable for all investors. All published monographs, statistical models, backtest results, and Monte Carlo simulations are provided strictly for informational and quantitative research purposes and do not constitute an offer, solicitation, or recommendation to buy or sell any financial instrument. Past or simulated performance is not indicative of future results.
+      </p>
+    </div>
+
+    <p style="color:#64748b;font-size:0.8rem;">&copy; 2026 SDM Analytics LLC. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>

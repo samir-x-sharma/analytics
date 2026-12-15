@@ -1,1 +1,1 @@
-# analytics
+# general trading strategy analytics
